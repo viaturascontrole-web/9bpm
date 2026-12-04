@@ -345,18 +345,33 @@ tr:hover td{background:rgba(245,166,35,.025)}
 
 /* ══ PESQUISA NA TELA INICIAL ═════════════════════════ */
 .mv-search{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;margin-bottom:18px;overflow:hidden}
-.mv-search-toggle{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;background:none;border:0;color:var(--txt);cursor:pointer;text-align:left;font-family:var(--sans)}
-.mv-search-toggle:hover{background:rgba(255,255,255,.03)}
-.mv-search-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(26,115,232,.12);border:1px solid rgba(26,115,232,.3);color:var(--ac);flex-shrink:0}
-.mv-search-txt{display:flex;flex-direction:column;flex:1;min-width:0}
-.mv-search-txt b{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.mv-search-txt small{font-size:11px;color:var(--txt2)}
-.mv-search-chev{color:var(--txt2);transition:transform .2s}
-.mv-search.open .mv-search-chev{transform:rotate(180deg)}
-.mv-search-body{padding:0 14px 14px;border-top:1px solid var(--bd)}
-.mv-search-tabs{display:flex;gap:6px;margin:12px 0}
-.mv-search-tabs button{padding:7px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--bg3);color:var(--txt2);font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.mv-search-tabs button.on{background:var(--ac);color:#000;border-color:var(--ac)}
+.mv-search{border-left:4px solid var(--ac);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.mv-search-head{display:flex;align-items:center;gap:14px;padding:16px 18px;background:linear-gradient(90deg,rgba(26,115,232,.14),transparent 70%);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.mv-search-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(26,115,232,.18);border:1px solid rgba(26,115,232,.45);color:#60a5fa;font-size:19px;flex-shrink:0}
+.mv-search-txt{display:flex;flex-direction:column;flex:1;min-width:200px}
+.mv-search-txt b{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:1px;line-height:1.1;color:var(--txt)}
+.mv-search-txt small{font-size:13px;color:var(--txt2);margin-top:3px}
+.mv-search-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#60a5fa;background:rgba(26,115,232,.12);border:1px solid rgba(26,115,232,.35)}
+.mv-search-body{padding:0 16px 16px}
+.mv-search-tabs{display:flex;gap:10px;margin:14px 0}
+.mv-search-tabs button{flex:1;max-width:220px;justify-content:center;padding:10px 18px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid;transition:all .15s}
+.mv-search-tabs .tab-e{--tc:#3b82f6;color:#60a5fa;border-color:rgba(59,130,246,.45)}
+.mv-search-tabs .tab-s{--tc:#22c55e;color:#4ade80;border-color:rgba(34,197,94,.45)}
+.mv-search-tabs button:hover{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.mv-search-tabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--tc) 40%,transparent)}
+#buscaS .btn-p{background:#22c55e;color:#04210f}
+.mv-search.mode-s{border-left-color:#22c55e}
+.mv-search.mode-s .mv-search-head{background:linear-gradient(90deg,rgba(34,197,94,.14),transparent 70%)}
+.mv-search.mode-s .mv-search-ico{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.45);color:#4ade80}
+.mv-search.mode-s .mv-search-badge{color:#4ade80;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35)}
+.mv-search-hint{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--txt2);margin:0 0 10px}
+.mv-search-hint b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bg4);color:var(--txt);font-size:10px;margin-right:6px}
+.mv-search-hint u{text-decoration:none;color:var(--txt);font-weight:700}
+.mv-per{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:10px}
+.mv-per-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--txt2);margin-right:4px}
+.mv-per button{padding:4px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--bg3);color:var(--txt);font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer}
+.mv-per button:hover,.mv-per button.on{background:var(--ac);border-color:var(--ac);color:#000}
+.mv-search.mode-s .mv-per button:hover,.mv-search.mode-s .mv-per button.on{background:#22c55e;border-color:#22c55e;color:#04210f}
 .mv-search .tw{max-height:60vh}
 
 /* ══ ADMIN ════════════════════════════════════════════ */
@@ -742,15 +757,22 @@ tr:hover td{background:rgba(245,166,35,.025)}
 
     <!-- PESQUISA DE REGISTROS (Entradas / Saídas) -->
     <div class="mv-search" id="mvSearch">
-      <button type="button" class="mv-search-toggle" id="mvSearchToggle" onclick="toggleBusca()">
+      <div class="mv-search-head">
         <span class="mv-search-ico"><i class="fas fa-search"></i></span>
-        <span class="mv-search-txt"><b>Pesquisar registros</b><small>Entradas e saídas com filtros e histórico completo</small></span>
-        <i class="fas fa-chevron-down mv-search-chev"></i>
-      </button>
-      <div class="mv-search-body" id="mvSearchBody" style="display:none">
+        <span class="mv-search-txt"><b>Pesquisar Registros</b><small>Entradas e Saídas com filtros e histórico completo</small></span>
+        <span class="mv-search-badge"><i class="fas fa-database"></i> Histórico completo</span>
+      </div>
+      <div class="mv-search-body" id="mvSearchBody">
         <div class="mv-search-tabs">
-          <button type="button" class="on" id="tabBuscaE" onclick="buscaTab('E')"><i class="fas fa-sign-in-alt"></i> Entradas</button>
-          <button type="button" id="tabBuscaS" onclick="buscaTab('S')"><i class="fas fa-sign-out-alt"></i> Saídas</button>
+          <button type="button" class="tab-e on" id="tabBuscaE" onclick="buscaTab('E')"><i class="fas fa-sign-in-alt"></i> Entradas</button>
+          <button type="button" class="tab-s" id="tabBuscaS" onclick="buscaTab('S')"><i class="fas fa-sign-out-alt"></i> Saídas</button>
+        </div>
+        <div class="mv-search-hint"><span><b>1</b> Escolha <u>Entradas</u> ou <u>Saídas</u></span><span><b>2</b> Defina os filtros</span><span><b>3</b> Clique em <u>Pesquisar</u> (ou tecle Enter)</span></div>
+        <div class="mv-per"><span class="mv-per-lbl"><i class="far fa-calendar-alt"></i> Período rápido:</span>
+          <button type="button" onclick="buscaPeriodo(0,this)">Hoje</button>
+          <button type="button" onclick="buscaPeriodo(7,this)">7 dias</button>
+          <button type="button" onclick="buscaPeriodo(30,this)">30 dias</button>
+          <button type="button" onclick="buscaPeriodo(90,this)">90 dias</button>
         </div>
         <div id="buscaE">
   <div class="filtros">
@@ -1533,19 +1555,30 @@ function definirDatasDefault() {
 // ═══════════════════════════════════════════════════════
 //  PESQUISA NA TELA INICIAL (abrir/fechar + abas Entradas/Saídas)
 // ═══════════════════════════════════════════════════════
-function toggleBusca(forcar) {
-  var box = document.getElementById('mvSearch'), body = document.getElementById('mvSearchBody');
-  var abrir = typeof forcar === 'boolean' ? forcar : body.style.display === 'none';
-  body.style.display = abrir ? 'block' : 'none';
-  box.classList.toggle('open', abrir);
-}
 function buscaTab(t) {
   var e = (t === 'E');
   document.getElementById('buscaE').style.display = e ? '' : 'none';
   document.getElementById('buscaS').style.display = e ? 'none' : '';
   document.getElementById('tabBuscaE').classList.toggle('on', e);
   document.getElementById('tabBuscaS').classList.toggle('on', !e);
+  document.getElementById('mvSearch').classList.toggle('mode-s', !e);
+  document.querySelectorAll('.mv-per button').forEach(function(b){ b.classList.remove('on'); });
 }
+function _buscaISO(d) { return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function buscaPeriodo(dias, btn) {
+  var fim = new Date(), ini = new Date(); ini.setDate(ini.getDate() - dias);
+  var e = document.getElementById('tabBuscaE').classList.contains('on');
+  document.getElementById(e ? 'eDi' : 'sDi').value = _buscaISO(ini);
+  document.getElementById(e ? 'eDf' : 'sDf').value = _buscaISO(fim);
+  document.querySelectorAll('.mv-per button').forEach(function(b){ b.classList.toggle('on', b === btn); });
+  document.getElementById(e ? 'btnPesqE' : 'btnPesqS').click();
+}
+document.addEventListener('keydown', function(ev) {
+  if (ev.key !== 'Enter' || !ev.target || ev.target.tagName !== 'INPUT') return;
+  if (!ev.target.closest || !ev.target.closest('#mvSearchBody')) return;
+  var e = document.getElementById('tabBuscaE').classList.contains('on');
+  document.getElementById(e ? 'btnPesqE' : 'btnPesqS').click();
+});
 
 // ═══════════════════════════════════════════════════════
 //  PESQUISA ENTRADAS — versão com detalhes expansíveis
