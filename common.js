@@ -104,6 +104,8 @@
         erro: j.erro || j.mensagem || 'Erro retornado pelo servidor',
         confirmarOdometro: j.confirmarOdometro === true, // servidor pede confirmação do odômetro (reenviar com confirmarOdometro:true)
         bloqueado: j.bloqueado === true,                 // ex.: entrada com viatura já em serviço
+        ocupado: j.ocupado === true || j.codigo === 'OCUPADO', // trava do Apps Script ocupada: nada foi gravado, pode repetir
+        codigo: j.codigo || '',
         resposta: j
       };
     }
@@ -872,6 +874,7 @@
             var res = await GAR.enviarItem(item, { silencioso: true });
             // as fotos que subiram ficam marcadas, mesmo se o registro for recusado ou a rede cair depois
             if (res.r.ok) { await remover(item.id); ultimoAviso = 'Registro de ' + (item.prefixo || 'viatura') + ' enviado.'; }
+            else if (res.r.ocupado) { item.tentativas = (item.tentativas || 0) + 1; await salvar(item); break; } // servidor ocupado: continua aguardando e tenta no próximo ciclo
             else { item.estado = 'recusado'; item.erro = res.r.erro; item.confirmarOdometro = !!res.r.confirmarOdometro; await salvar(item); }
           } catch (e) { item.tentativas = (item.tentativas || 0) + 1; await salvar(item); break; } // sem rede: tenta de novo depois
         }

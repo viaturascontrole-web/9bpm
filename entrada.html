@@ -232,7 +232,7 @@
 </div>
 <div class="loading-ov" id="loadingOv"><div class="loading-spin"></div><div class="loading-txt" id="loadingTxt">Carregando...</div></div>
 
-<script src="common.js?v=2026.11.02.1"></script>
+<script src="common.js?v=2026.12.15.1"></script>
 <script>if(!window.GAR){document.body.innerHTML='<div style="padding:30px;color:#fff;font-family:sans-serif;line-height:1.6"><h2>Arquivos incompletos</h2><p>O arquivo common.js não foi encontrado. Publique common.js, common.css e banner-9bpm.jpg na mesma pasta de entrada.html e saida.html.</p></div>';throw new Error('common.js ausente');}</script>
 <script>
 (function () {
@@ -402,6 +402,23 @@
     }, odo.payload());
   }
 
+  /* Servidor ocupado (trava do Apps Script): reenvia sozinho com o MESMO idEnvio.
+     O backend reconhece o id e nunca grava duas vezes. */
+  function ehOcupado(r) {
+    return !!r && !r.ok && (r.ocupado === true || r.codigo === 'OCUPADO' || /ocupado/i.test(String(r.erro || '')));
+  }
+
+  async function enviarComRetry(item) {
+    var esperas = [2500, 5000, 8000, 12000];
+    var res = await GAR.enviarItem(item);
+    for (var i = 0; i < esperas.length && ehOcupado(res.r); i++) {
+      GAR.loading(true, 'Sistema ocupado — tentando novamente (' + (i + 1) + '/' + esperas.length + ')...');
+      await new Promise(function (ok) { setTimeout(ok, esperas[i] + Math.random() * 1500); });
+      res = await GAR.enviarItem(item);
+    }
+    return res;
+  }
+
   async function enviar() {
     if (enviando) return;
     GAR.esconderErro();
@@ -414,7 +431,7 @@
       var payload = montarPayload();
       var item = { id: idEnvio, tipo: 'entrada', prefixo: payload.prefixo, payload: payload, fotos: GAR.coletarFotos([fotosAv, fotosLimpa]) };
       var res;
-      try { res = await GAR.enviarItem(item); }
+      try { res = await enviarComRetry(item); }
       catch (eRede) {
         GAR.loading(false);
         if (await GAR.fila.adicionar(item)) salvoNaFila(payload);
@@ -439,6 +456,8 @@
     } else if (r.bloqueado) {
       W.ir(1);
       GAR.mostrarErro(r.erro);
+    } else if (ehOcupado(r)) {
+      GAR.mostrarErro('O sistema está recebendo muitos registros neste momento. Seus dados foram mantidos — aguarde alguns segundos e toque em Enviar novamente.');
     } else {
       GAR.mostrarErro('O servidor não aceitou o registro: ' + r.erro + '. Seus dados foram mantidos.');
     }
