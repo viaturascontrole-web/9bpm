@@ -646,6 +646,34 @@ tr:hover td{background:rgba(245,166,35,.025)}
 .mv-search.colapsada .mv-search-body{display:none}
 .mv-search.colapsada .mv-search-head{border-bottom:0}
 .filtros-btns .btn-p{padding:9px 22px;font-weight:700}
+
+/* ══ AJUSTES v4 — hierarquia visual e cards uniformes ══ */
+/* indicadores do topo: em destaque */
+.sc{padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--sc-c) 12%,transparent),transparent 75%),var(--bg2);border-color:color-mix(in srgb,var(--sc-c) 32%,var(--bd))}
+.sc-ico{font-size:20px;margin-bottom:6px}
+.sc-val{font-size:42px}
+.sc-lbl{font-size:11px;font-weight:700;letter-spacing:.6px;margin-top:5px}
+/* grade: um bloco por grupo, todas as linhas com a mesma altura */
+.v-grid{display:block}
+.v-sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:1fr;gap:10px;align-items:stretch}
+.v-sub>.sk-card{min-height:120px}
+.v-sep{grid-column:auto;display:flex;align-items:center;gap:10px;margin:26px 0 12px;padding:9px 14px;background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--sp,var(--grn));border-radius:10px;font-family:var(--cond);font-size:17px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt)}
+.v-sep::after{display:none}
+.v-sep i{color:var(--sp,var(--grn));font-size:16px}
+.v-sep-n{margin-left:auto;min-width:34px;text-align:center;padding:2px 12px;border-radius:20px;background:color-mix(in srgb,var(--sp,var(--grn)) 18%,transparent);border:1px solid color-mix(in srgb,var(--sp,var(--grn)) 50%,transparent);color:var(--sp,var(--grn));font-family:var(--mono);font-size:15px}
+.v-sep-ofic{--sp:#fb923c}
+/* cards das viaturas: neutros, tamanho fixo por grupo, texto em uma linha */
+.v-card{height:100%;min-width:0;background:var(--bg2);border:1px solid var(--bd);border-left-width:3px}
+.v-card.servico{border-left-color:#60a5fa}.v-card.oficina{border-left-color:#fb923c}.v-card.disponivel{border-left-color:#22c55e}
+.v-card.semretorno{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid #f87171;box-shadow:none;animation:none}
+.v-card.semretorno::before{display:none}
+.v-card.semretorno .bp{font-size:9px!important;padding:2px 7px!important;font-weight:700!important;letter-spacing:.3px!important;animation:none!important;background:rgba(248,113,113,.14)!important;border:1px solid rgba(248,113,113,.3)!important}
+.v-prefixo{color:var(--txt)!important}
+.v-card>div:first-child{gap:8px}
+.v-card>div:first-child>div:first-child{min-width:0;flex:1}
+.v-card .bp{flex-shrink:0}
+.v-prefixo,.v-modelo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-row{min-width:0}.v-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -754,7 +782,7 @@ tr:hover td{background:rgba(245,166,35,.025)}
   <button class="btn btn-s" onclick="init(true)"><i class="fas fa-sync-alt"></i></button>
 </div>
   </div>
-  <div class="v-grid" id="vGrid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div>
+  <div class="v-grid" id="vGrid"><div class="v-sub"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div>
 
   <!-- Últimas Movimentações -->
   <div class="mv-sec">
@@ -1527,18 +1555,21 @@ function renderViaturas(lista) {
   // ordem: SEM RETORNO, EM SERVIÇO, EM OFICINA, DISPONÍVEL (estável)
   var _rk={semretorno:0,servico:1,oficina:2,disponivel:3};
   lista=lista.map(function(v,i){return {v:v,i:i,r:_rk[resolverCls(String(v.status||'').toUpperCase())]};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(o){return o.v;});
-  var _cnt={},_seen={},_n=0;
+  var _cnt={},_lastG='',_n=0;
   lista.forEach(function(v){var c=resolverCls(String(v.status||'').toUpperCase());_cnt[c]=(_cnt[c]||0)+1;});
-  grid.innerHTML=lista.map(function(v){
+  grid.innerHTML='<div class="v-sub">'+lista.map(function(v){
     var s=String(v.status||'').trim().toUpperCase(), cls=resolverCls(s), lbl=resolverLbl(s), bp=resolverBp(cls);
     var det='';
     var odo=v.odometro||v.odometroInicial||'';
     if(cls==='servico'||cls==='semretorno'){det=(v.motorista&&v.motorista!=='--'?'<div class="v-row">👤 <span>'+esc(v.motorista)+'</span></div>':'')+(v.comandante&&v.comandante!=='--'?'<div class="v-row">👨‍✈️ <span>'+esc(v.comandante)+'</span></div>':'')+(v.setor&&v.setor!=='--'?'<div class="v-row">📍 <span>'+esc(v.setor)+'</span></div>':'')+(odo!==''&&odo!=='--'&&odo!==null&&odo!==undefined?'<div class="v-row" style="flex-direction:column;gap:1px"><span style="font-size:9px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;color:var(--txt2)">⬥ Odômetro Inicial</span><span style="font-family:var(--mono)">🔢 '+esc(String(odo))+' km</span></div>':'')+(v.tempo&&v.tempo!=='--'?'<div class="v-row" style="flex-direction:column;gap:1px"><span style="font-size:9px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;color:var(--txt2)">⬥ Tempo de serviço</span><span>⏱️ '+esc(v.tempo)+'</span></div>':'');}
     else if(cls==='oficina'){det=(v.setor&&v.setor!=='--'?'<div class="v-row">🏢 <span>'+esc(v.setor)+'</span></div>':'')+(v.tempo&&v.tempo!=='--'?'<div class="v-row">⏱️ <span>'+esc(v.tempo)+'</span></div>':'');}
     var cardHdr='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px"><div><div class="v-prefixo"'+(cls==='semretorno'?' style="color:#f87171"':'')+'>'+esc(v.prefixo)+'</div><div class="v-modelo">'+esc(v.modelo)+(v.placa&&v.placa!=='--'?' · '+esc(v.placa):'')+'</div></div><span class="bp '+bp+'" style="'+(cls==='semretorno'?'font-size:11px;padding:3px 8px;font-weight:800;letter-spacing:.5px;background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.5);animation:badge-blink 1.4s ease-in-out infinite':'')+'">'+lbl+'</span></div>';
-    var sep=''; if(!_seen[cls]){ _seen[cls]=1; if(_n>0&&(cls==='oficina'||cls==='disponivel')) sep='<div class="v-sep">'+(cls==='oficina'?'Em oficina':'Disponíveis')+' · '+_cnt[cls]+'</div>'; } _n++;
+    var _g=(cls==='semretorno'||cls==='servico')?'serv':cls, sep='';
+    if(_g!==_lastG){ if(_n>0){ sep='</div><div class="v-sep'+(cls==='oficina'?' v-sep-ofic':'')+'"><i class="fas '+(cls==='oficina'?'fa-tools':'fa-circle-check')+'"></i> '+(cls==='oficina'?'Em oficina':'Disponíveis')+'<span class="v-sep-n">'+_cnt[cls]+'</span></div><div class="v-sub">'; } _lastG=_g; }
+    _n++;
     return sep+'<div class="v-card '+cls+'">'+cardHdr+det+'</div>';
-  }).join('');
+  }).join('')+'</div>';
+  grid.querySelectorAll('.v-prefixo,.v-modelo,.v-row span').forEach(function(e){ e.title=e.textContent; });
 }
 
 // ═══════════════════════════════════════════════════════
