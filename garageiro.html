@@ -676,6 +676,22 @@ tr:hover td{background:rgba(245,166,35,.025)}
 .v-row{min-width:0}.v-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pgViaturas>.mv-search{margin:22px 0 0}
 #pgViaturas>.mv-search+.mv-sec{margin-top:22px}
+
+/* Pesquisa: deixa claro que é uma barra de busca que pode ser aberta */
+.mv-search{border:1px solid var(--ac-bd,var(--ac));box-shadow:0 0 0 3px var(--ac-dim),0 6px 20px rgba(0,0,0,.2)}
+.mv-search-head{transition:background .15s}
+.mv-search-head:hover{background:linear-gradient(90deg,rgba(26,115,232,.26),rgba(26,115,232,.05) 80%)}
+.mv-search-head:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.mv-search-fake{display:flex;align-items:center;gap:9px;flex:1 1 300px;min-width:220px;padding:11px 14px;background:var(--bg);border:1px solid var(--bd2);border-radius:10px;color:var(--txt2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-search-fake i{color:var(--ac)}
+.mv-search-head:hover .mv-search-fake{border-color:var(--ac)}
+.mv-search-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:var(--ac);color:#fff;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;box-shadow:0 4px 14px rgba(26,115,232,.35);white-space:nowrap}
+.mv-search-head:hover .mv-search-cta{filter:brightness(1.12)}
+.mv-search-cta .cta-close{display:none}
+.mv-search:not(.colapsada) .mv-search-cta .cta-open{display:none}
+.mv-search:not(.colapsada) .mv-search-cta .cta-close{display:inline}
+.mv-search:not(.colapsada) .mv-search-fake{display:none}
+.mv-search:not(.colapsada) .mv-search-cta{background:var(--bg3);color:var(--txt);box-shadow:none;border:1px solid var(--bd2)}
 </style>
 </head>
 <body>
@@ -788,11 +804,12 @@ tr:hover td{background:rgba(245,166,35,.025)}
 
       <!-- PESQUISA DE REGISTROS (Entradas / Saídas) -->
   <div class="mv-search colapsada" id="mvSearch">
-    <div class="mv-search-head" onclick="togglePesquisa()" role="button" tabindex="0" title="Mostrar/ocultar a pesquisa">
+    <div class="mv-search-head" onclick="togglePesquisa()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePesquisa();}" title="Mostrar/ocultar a pesquisa">
       <span class="mv-search-ico"><i class="fas fa-search"></i></span>
       <span class="mv-search-txt"><b>Pesquisar Registros</b><small>Entradas e Saídas com filtros e histórico completo</small></span>
       <span class="mv-search-badge"><i class="fas fa-database"></i> Histórico completo</span>
-      <i class="fas fa-chevron-down mv-search-chev"></i>
+      <span class="mv-search-fake"><i class="fas fa-search"></i> Buscar por viatura, motorista, comandante, setor ou período…</span>
+        <span class="mv-search-cta"><span class="cta-open">Abrir pesquisa</span><span class="cta-close">Ocultar pesquisa</span> <i class="fas fa-chevron-down mv-search-chev"></i></span>
     </div>
     <div class="mv-search-body" id="mvSearchBody">
       <div class="mv-search-tabs">
