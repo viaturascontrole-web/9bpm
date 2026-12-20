@@ -674,6 +674,8 @@ tr:hover td{background:rgba(245,166,35,.025)}
 .v-card .bp{flex-shrink:0}
 .v-prefixo,.v-modelo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v-row{min-width:0}.v-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pgViaturas>.mv-search{margin:22px 0 0}
+#pgViaturas>.mv-search+.mv-sec{margin-top:22px}
 </style>
 </head>
 <body>
@@ -784,6 +786,86 @@ tr:hover td{background:rgba(245,166,35,.025)}
   </div>
   <div class="v-grid" id="vGrid"><div class="v-sub"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div>
 
+      <!-- PESQUISA DE REGISTROS (Entradas / Saídas) -->
+  <div class="mv-search colapsada" id="mvSearch">
+    <div class="mv-search-head" onclick="togglePesquisa()" role="button" tabindex="0" title="Mostrar/ocultar a pesquisa">
+      <span class="mv-search-ico"><i class="fas fa-search"></i></span>
+      <span class="mv-search-txt"><b>Pesquisar Registros</b><small>Entradas e Saídas com filtros e histórico completo</small></span>
+      <span class="mv-search-badge"><i class="fas fa-database"></i> Histórico completo</span>
+      <i class="fas fa-chevron-down mv-search-chev"></i>
+    </div>
+    <div class="mv-search-body" id="mvSearchBody">
+      <div class="mv-search-tabs">
+        <button type="button" class="tab-e on" id="tabBuscaE" onclick="buscaTab('E')"><i class="fas fa-sign-in-alt"></i> Entradas</button>
+        <button type="button" class="tab-s" id="tabBuscaS" onclick="buscaTab('S')"><i class="fas fa-sign-out-alt"></i> Saídas</button>
+      </div>
+      <div class="mv-search-hint"><span><b>1</b> Escolha <u>Entradas</u> ou <u>Saídas</u></span><span><b>2</b> Defina os filtros</span><span><b>3</b> Clique em <u>Pesquisar</u> (ou tecle Enter)</span></div>
+      <div class="mv-per"><span class="mv-per-lbl"><i class="far fa-calendar-alt"></i> Período rápido:</span>
+        <button type="button" onclick="buscaPeriodo(0,this)">Hoje</button>
+        <button type="button" onclick="buscaPeriodo(7,this)">7 dias</button>
+        <button type="button" onclick="buscaPeriodo(30,this)">30 dias</button>
+        <button type="button" onclick="buscaPeriodo(90,this)">90 dias</button>
+      </div>
+      <div id="buscaE">
+  <div class="filtros">
+  <div class="filtros-grid">
+    <div class="fgrp"><label class="flbl">Viatura</label><select class="c" id="eViat" style="width:100%"><option value="">Todas</option></select></div>
+    <div class="fgrp"><label class="flbl">Motorista</label><input type="text" class="c" id="eMot" placeholder="Nome..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Comandante</label><input type="text" class="c" id="eCom" placeholder="Nome..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Setor</label><input type="text" class="c" id="eSec" placeholder="Setor..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Data Início</label><input type="date" class="c" id="eDi" style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Data Fim</label><input type="date" class="c" id="eDf" style="width:100%"></div>
+  </div>
+  <div class="filtros-btns">
+    <button class="btn btn-p" id="btnPesqE" onclick="pesquisarEntradas()"><i class="fas fa-search"></i> Pesquisar</button>
+    <button class="btn btn-s" onclick="limparE()"><i class="fas fa-trash"></i> Limpar</button>
+    <span class="result-info" id="infoE"></span>
+  </div>
+  </div>
+  <div class="stats-pq">
+  <div class="scp"><div class="scp-val" style="color:var(--ac)" id="eStT">0</div><div class="scp-lbl">Total</div></div>
+  <div class="scp"><div class="scp-val" style="color:#60a5fa" id="eStV">0</div><div class="scp-lbl">Viaturas</div></div>
+  <div class="scp"><div class="scp-val" style="color:#c084fc" id="eStM">0</div><div class="scp-lbl">Motoristas</div></div>
+  <div class="scp"><div class="scp-val" style="color:var(--ylw)" id="eStA">0</div><div class="scp-lbl">Com Alteração</div></div>
+  </div>
+  <div class="tw">
+  <table><thead><tr><th>Data/Hora</th><th>Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th>Odômetro</th><th>Óleo/Água</th><th>Alterações</th><th></th></tr></thead>
+  <tbody id="tbEnt"><tr><td colspan="9" class="erow">🔍 Use os filtros e clique em Pesquisar</td></tr></tbody></table>
+  </div>
+      </div>
+      <div id="buscaS" style="display:none">
+  <div class="filtros">
+  <div class="filtros-grid">
+    <div class="fgrp"><label class="flbl">Viatura</label><select class="c" id="sViat" style="width:100%"><option value="">Todas</option></select></div>
+    <div class="fgrp"><label class="flbl">Motorista</label><input type="text" class="c" id="sMot" placeholder="Nome..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Comandante</label><input type="text" class="c" id="sCom" placeholder="Nome..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Setor</label><input type="text" class="c" id="sSec" placeholder="Setor..." style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Data Início</label><input type="date" class="c" id="sDi" style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Data Fim</label><input type="date" class="c" id="sDf" style="width:100%"></div>
+    <div class="fgrp"><label class="flbl">Sinistro</label><select class="c" id="sSin" style="width:100%"><option value="">Todos</option><option value="SIM">Com sinistro</option><option value="NÃO">Sem sinistro</option></select></div>
+    <div class="fgrp"><label class="flbl">Abastecimento</label><select class="c" id="sAbs" style="width:100%"><option value="">Todos</option><option value="SIM">Abasteceu</option><option value="NÃO">Não abasteceu</option></select></div>
+  </div>
+  <div class="filtros-btns">
+    <button class="btn btn-p" id="btnPesqS" onclick="pesquisarSaidas()"><i class="fas fa-search"></i> Pesquisar</button>
+    <button class="btn btn-s" onclick="limparS()"><i class="fas fa-trash"></i> Limpar</button>
+    <span class="result-info" id="infoS"></span>
+  </div>
+  </div>
+  <div class="stats-pq">
+  <div class="scp"><div class="scp-val" style="color:var(--ac)" id="sStT">0</div><div class="scp-lbl">Total</div></div>
+  <div class="scp"><div class="scp-val" style="color:#60a5fa" id="sStV">0</div><div class="scp-lbl">Viaturas</div></div>
+  <div class="scp"><div class="scp-val" style="color:#c084fc" id="sStM">0</div><div class="scp-lbl">Motoristas</div></div>
+  <div class="scp"><div class="scp-val" style="color:#b91c1c" id="sStSin">0</div><div class="scp-lbl">Sinistros</div></div>
+  <div class="scp"><div class="scp-val" style="color:#4facfe" id="sStAbs">0</div><div class="scp-lbl">Abastecimentos</div></div>
+  </div>
+  <div class="tw">
+  <table><thead><tr><th>Data/Hora</th><th>Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th>Odômetro</th><th>Abasteceu</th><th>Saldo</th><th>Pendência</th><th>Sinistro</th><th></th></tr></thead>
+  <tbody id="tbSai"><tr><td colspan="11" class="erow">🔍 Use os filtros e clique em Pesquisar</td></tr></tbody></table>
+  </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Últimas Movimentações -->
   <div class="mv-sec">
     <div class="mv-sec-head">
@@ -860,87 +942,6 @@ tr:hover td{background:rgba(245,166,35,.025)}
         </div>
       </div>
     </div>
-
-    <!-- PESQUISA DE REGISTROS (Entradas / Saídas) -->
-    <div class="mv-search colapsada" id="mvSearch">
-      <div class="mv-search-head" onclick="togglePesquisa()" role="button" tabindex="0" title="Mostrar/ocultar a pesquisa">
-        <span class="mv-search-ico"><i class="fas fa-search"></i></span>
-        <span class="mv-search-txt"><b>Pesquisar Registros</b><small>Entradas e Saídas com filtros e histórico completo</small></span>
-        <span class="mv-search-badge"><i class="fas fa-database"></i> Histórico completo</span>
-        <i class="fas fa-chevron-down mv-search-chev"></i>
-      </div>
-      <div class="mv-search-body" id="mvSearchBody">
-        <div class="mv-search-tabs">
-          <button type="button" class="tab-e on" id="tabBuscaE" onclick="buscaTab('E')"><i class="fas fa-sign-in-alt"></i> Entradas</button>
-          <button type="button" class="tab-s" id="tabBuscaS" onclick="buscaTab('S')"><i class="fas fa-sign-out-alt"></i> Saídas</button>
-        </div>
-        <div class="mv-search-hint"><span><b>1</b> Escolha <u>Entradas</u> ou <u>Saídas</u></span><span><b>2</b> Defina os filtros</span><span><b>3</b> Clique em <u>Pesquisar</u> (ou tecle Enter)</span></div>
-        <div class="mv-per"><span class="mv-per-lbl"><i class="far fa-calendar-alt"></i> Período rápido:</span>
-          <button type="button" onclick="buscaPeriodo(0,this)">Hoje</button>
-          <button type="button" onclick="buscaPeriodo(7,this)">7 dias</button>
-          <button type="button" onclick="buscaPeriodo(30,this)">30 dias</button>
-          <button type="button" onclick="buscaPeriodo(90,this)">90 dias</button>
-        </div>
-        <div id="buscaE">
-  <div class="filtros">
-    <div class="filtros-grid">
-      <div class="fgrp"><label class="flbl">Viatura</label><select class="c" id="eViat" style="width:100%"><option value="">Todas</option></select></div>
-      <div class="fgrp"><label class="flbl">Motorista</label><input type="text" class="c" id="eMot" placeholder="Nome..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Comandante</label><input type="text" class="c" id="eCom" placeholder="Nome..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Setor</label><input type="text" class="c" id="eSec" placeholder="Setor..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Data Início</label><input type="date" class="c" id="eDi" style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Data Fim</label><input type="date" class="c" id="eDf" style="width:100%"></div>
-    </div>
-    <div class="filtros-btns">
-      <button class="btn btn-p" id="btnPesqE" onclick="pesquisarEntradas()"><i class="fas fa-search"></i> Pesquisar</button>
-      <button class="btn btn-s" onclick="limparE()"><i class="fas fa-trash"></i> Limpar</button>
-      <span class="result-info" id="infoE"></span>
-    </div>
-  </div>
-  <div class="stats-pq">
-    <div class="scp"><div class="scp-val" style="color:var(--ac)" id="eStT">0</div><div class="scp-lbl">Total</div></div>
-    <div class="scp"><div class="scp-val" style="color:#60a5fa" id="eStV">0</div><div class="scp-lbl">Viaturas</div></div>
-    <div class="scp"><div class="scp-val" style="color:#c084fc" id="eStM">0</div><div class="scp-lbl">Motoristas</div></div>
-    <div class="scp"><div class="scp-val" style="color:var(--ylw)" id="eStA">0</div><div class="scp-lbl">Com Alteração</div></div>
-  </div>
-  <div class="tw">
-    <table><thead><tr><th>Data/Hora</th><th>Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th>Odômetro</th><th>Óleo/Água</th><th>Alterações</th><th></th></tr></thead>
-    <tbody id="tbEnt"><tr><td colspan="9" class="erow">🔍 Use os filtros e clique em Pesquisar</td></tr></tbody></table>
-  </div>
-        </div>
-        <div id="buscaS" style="display:none">
-  <div class="filtros">
-    <div class="filtros-grid">
-      <div class="fgrp"><label class="flbl">Viatura</label><select class="c" id="sViat" style="width:100%"><option value="">Todas</option></select></div>
-      <div class="fgrp"><label class="flbl">Motorista</label><input type="text" class="c" id="sMot" placeholder="Nome..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Comandante</label><input type="text" class="c" id="sCom" placeholder="Nome..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Setor</label><input type="text" class="c" id="sSec" placeholder="Setor..." style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Data Início</label><input type="date" class="c" id="sDi" style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Data Fim</label><input type="date" class="c" id="sDf" style="width:100%"></div>
-      <div class="fgrp"><label class="flbl">Sinistro</label><select class="c" id="sSin" style="width:100%"><option value="">Todos</option><option value="SIM">Com sinistro</option><option value="NÃO">Sem sinistro</option></select></div>
-      <div class="fgrp"><label class="flbl">Abastecimento</label><select class="c" id="sAbs" style="width:100%"><option value="">Todos</option><option value="SIM">Abasteceu</option><option value="NÃO">Não abasteceu</option></select></div>
-    </div>
-    <div class="filtros-btns">
-      <button class="btn btn-p" id="btnPesqS" onclick="pesquisarSaidas()"><i class="fas fa-search"></i> Pesquisar</button>
-      <button class="btn btn-s" onclick="limparS()"><i class="fas fa-trash"></i> Limpar</button>
-      <span class="result-info" id="infoS"></span>
-    </div>
-  </div>
-  <div class="stats-pq">
-    <div class="scp"><div class="scp-val" style="color:var(--ac)" id="sStT">0</div><div class="scp-lbl">Total</div></div>
-    <div class="scp"><div class="scp-val" style="color:#60a5fa" id="sStV">0</div><div class="scp-lbl">Viaturas</div></div>
-    <div class="scp"><div class="scp-val" style="color:#c084fc" id="sStM">0</div><div class="scp-lbl">Motoristas</div></div>
-    <div class="scp"><div class="scp-val" style="color:#b91c1c" id="sStSin">0</div><div class="scp-lbl">Sinistros</div></div>
-    <div class="scp"><div class="scp-val" style="color:#4facfe" id="sStAbs">0</div><div class="scp-lbl">Abastecimentos</div></div>
-  </div>
-  <div class="tw">
-    <table><thead><tr><th>Data/Hora</th><th>Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th>Odômetro</th><th>Abasteceu</th><th>Saldo</th><th>Pendência</th><th>Sinistro</th><th></th></tr></thead>
-    <tbody id="tbSai"><tr><td colspan="11" class="erow">🔍 Use os filtros e clique em Pesquisar</td></tr></tbody></table>
-  </div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </div>
 
