@@ -631,61 +631,6 @@ tr:hover td{background:rgba(245,166,35,.025)}
 .adm-page .rel-act.is-busy .rel-act-dl::after{width:12px;height:12px}
 .adm-page .rel-card .adm-card-tit{font-size:15px}
 @media(max-width:640px){.adm-page .adm-btns,.adm-page .adm-btns.rel-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.adm-page .adm-card{min-width:0}}
-
-/* ══ MODERNIZAÇÃO VISUAL v2 (somente apresentação) ═══════════════════ */
-:root{--bg:#10151D;--bg2:#191F29;--bg3:#202936;--bg4:#263041;--bd:#2B3748;--bd2:#3a4a60;--ac:#3989F5;--ac-dim:rgba(57,137,245,.15);--ac-bd:rgba(57,137,245,.4);--red:#F06470;--grn:#35C984;--ylw:#F59E42;--txt:#F1F5F9;--txt2:#94A3B8}
-#pgViaturas{font-family:'Inter',system-ui,sans-serif}
-.hdr-user{gap:7px}.hdr-user i{color:var(--ac)}.hdr-user-tag{font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--ac-dim);color:#8fbaf8;letter-spacing:.5px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.sg{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
-.sg-t{font-family:var(--cond);font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--txt2);margin-bottom:8px}
-.sg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sc{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg3);border:1px solid var(--bd);border-left:3px solid var(--sc-c);border-radius:9px}
-.sc::before,.sc::after{display:none}
-.sc-ico{margin:0;font-size:15px;color:var(--sc-c);width:20px;text-align:center}
-.sc-val{font-family:var(--cond);font-size:30px;font-weight:700;line-height:1}
-.sc-lbl{font-size:10px;font-weight:600;color:var(--txt2);letter-spacing:.4px;margin-top:2px;text-transform:uppercase}
-.alertas{background:var(--bg2);border:1px solid rgba(240,100,112,.35);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.al-t{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:1.3px;color:var(--red);margin-bottom:8px;display:flex;gap:7px;align-items:center;text-transform:uppercase}
-.al-list{display:flex;flex-wrap:wrap;gap:6px}
-.al-it{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid var(--bd);background:var(--bg3);color:var(--txt2)}
-.al-it b{font-family:var(--mono);color:var(--txt)}
-.al-red{border-color:rgba(240,100,112,.5);background:rgba(240,100,112,.1)}.al-org{border-color:rgba(245,158,66,.45);background:rgba(245,158,66,.09)}
-.vw{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
-.vw button{background:var(--bg3);border:0;color:var(--txt2);padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.vw button.on{background:var(--ac);color:#fff}
-.v-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.v-card{padding:11px 13px;border-radius:10px}
-.v-card.servico{border-left-color:var(--ac)}.v-card.disponivel{border-left-color:var(--grn)}.v-card.oficina{border-left-color:var(--ylw)}
-.v-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
-.v-prefixo{font-family:var(--cond);font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.05;color:var(--txt);margin:0}
-.v-card.semretorno .v-prefixo{color:#f87171}
-.v-modelo{margin:2px 0 0;font-size:11px}
-.v-card.v-compact{padding:9px 12px}.v-card.v-compact .v-top{margin-bottom:0}
-.v-row i{width:14px;text-align:center;color:var(--txt2);font-size:11px;margin-top:2px}
-.v-grp{border-top:1px solid var(--bd);margin-top:6px;padding-top:5px}
-.v-grp-t,.v-m-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--txt2)}
-.v-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--bd);margin-top:7px;padding-top:6px}
-.v-m{display:flex;flex-direction:column;gap:1px}.v-m-v{font-family:var(--mono);font-size:12px;color:var(--txt)}
-.bp-sr{font-size:11px;padding:3px 8px;font-weight:800;letter-spacing:.5px;background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.5);animation:badge-blink 1.4s ease-in-out infinite}
-.v-tbl-wrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:10px}
-.v-tbl{width:100%;border-collapse:collapse;font-size:12px}
-.v-tbl th{text-align:left;padding:9px 12px;background:var(--bg3);color:var(--txt2);font-size:10px;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid var(--bd);white-space:nowrap}
-.v-tbl td{padding:8px 12px;border-bottom:1px solid var(--bd);color:var(--txt);vertical-align:middle}
-.v-tbl tr:last-child td{border-bottom:0}.v-tbl tr:hover td{background:rgba(57,137,245,.06)}
-.v-tbl .t-pf{font-family:var(--cond);font-size:17px;font-weight:700;letter-spacing:.4px}.v-tbl .t-sub{display:block;font-size:11px;color:var(--txt2)}
-.v-tbl tr.t-sr td{background:rgba(240,100,112,.07)}
-.mv-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.mv-tabs button{background:var(--bg3);border:1px solid var(--bd);color:var(--txt2);padding:8px 16px;border-radius:9px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
-.mv-tabs button.on{background:var(--ac-dim);border-color:var(--ac);color:#fff}
-.mv-sec .mv-panel.mv-out{display:none}.mv-sec.mv-show-s .mv-panel.mv-out{display:block}.mv-sec.mv-show-s .mv-panel.mv-in{display:none}
-.mv-sec .mv-search{margin:20px 0 0}
-.filtros-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.filtros-btns .btn-p{padding:9px 22px;font-weight:700}
-@media(max-width:1100px){.stats{grid-template-columns:1fr}}
-@media(max-width:700px){.hdr-user{display:none}}
-@media(max-width:520px){.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v-grid{grid-template-columns:1fr}}
-@media(min-width:1600px){.content{padding:18px 28px}.v-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
 </style>
 </head>
 <body>
@@ -765,7 +710,6 @@ tr:hover td{background:rgba(245,166,35,.025)}
     </div>
   </div>
   <div class="hdr-right">
-    <div class="hdr-badge hdr-user" id="hdrUser" title="Usuário conectado"><i class="fas fa-user-shield"></i><span id="hdrUserNome">—</span><span class="hdr-user-tag" id="hdrUserTag"></span></div>
     <div class="hdr-badge" id="onlineBadge" title="Usuários online agora" style="cursor:default;gap:7px;display:flex;align-items:center">
       <i class="fas fa-users" style="color:#86efac;font-size:13px"></i>
       <span id="onlineCount" style="font-size:13px;font-weight:800;color:#86efac;min-width:14px;text-align:center">–</span>
@@ -782,7 +726,6 @@ tr:hover td{background:rgba(245,166,35,.025)}
 <!-- ═══ PG VIATURAS ═══ -->
 <div class="pg on" id="pgViaturas">
   <div class="stats" id="statsRow"></div>
-  <div class="alertas" id="alertasOp" style="display:none"></div>
   <div class="bar">
     <div class="bl">
       <select class="c" id="fStatus" onchange="filtrarViaturas()">
@@ -793,15 +736,13 @@ tr:hover td{background:rgba(245,166,35,.025)}
       </select>
     </div>
     <div class="br">
-  <div class="vw" role="group" aria-label="Modo de visualização"><button type="button" class="on" id="vwCards" onclick="vistaViaturas('cards')"><i class="fas fa-table-cells-large"></i> Cartões</button><button type="button" id="vwTab" onclick="vistaViaturas('tabela')"><i class="fas fa-table-list"></i> Tabela</button></div>
   <button class="btn btn-s" onclick="init(true)"><i class="fas fa-sync-alt"></i></button>
 </div>
   </div>
-  <div class="v-tbl-wrap" id="vTblWrap" style="display:none"><table class="v-tbl"><thead><tr><th>Prefixo</th><th>Modelo / Placa</th><th>Guarnição</th><th>Setor</th><th>Odômetro</th><th>Tempo de serviço</th><th>Status</th></tr></thead><tbody id="vTbody"></tbody></table></div>
   <div class="v-grid" id="vGrid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div>
 
   <!-- Últimas Movimentações -->
-  <div class="mv-sec" id="mvSec">
+  <div class="mv-sec">
     <div class="mv-sec-head">
       <div class="mv-sec-ttl">
         <div class="mv-sec-ico"><i class="fas fa-history"></i></div>
@@ -813,71 +754,6 @@ tr:hover td{background:rgba(245,166,35,.025)}
       <button class="btn btn-s sm" onclick="carregarUltimasMovimentacoes(true)" title="Atualizar"><i class="fas fa-sync-alt"></i> Atualizar</button>
     </div>
 
-
-    <div class="mv-tabs" role="tablist"><button type="button" class="on" id="mvTabE" onclick="movTab('E')"><i class="fas fa-sign-in-alt"></i> Entradas de serviço</button><button type="button" id="mvTabS" onclick="movTab('S')"><i class="fas fa-sign-out-alt"></i> Saídas de serviço</button></div>
-
-    <!-- ÚLTIMAS ENTRADAS -->
-    <div class="mv-panel mv-in">
-      <div class="mv-body">
-        <div class="mv-head">
-          <div class="mv-head-ico"><i class="fas fa-sign-in-alt"></i></div>
-          <div class="mv-head-txt">
-            <div class="mv-head-ttl">Últimas Entradas de Serviço</div>
-            <div class="mv-head-sub">Registros de entrada de viaturas em serviço</div>
-          </div>
-          <div class="mv-live" title="Os registros são atualizados automaticamente"><i class="fas fa-rotate"></i> Auto · 30 s</div>
-        </div>
-        <div class="mv-kpis mv-kpis-4">
-        <div class="mv-kpi" style="--k:var(--ac);--kr:26,115,232"><div class="mv-kpi-ico"><i class="fas fa-list-check"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStT">—</div><div class="mv-kpi-lbl">Total</div></div></div>
-        <div class="mv-kpi" style="--k:#60a5fa;--kr:96,165,250"><div class="mv-kpi-ico"><i class="fas fa-car-side"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStV">—</div><div class="mv-kpi-lbl">Viaturas</div></div></div>
-        <div class="mv-kpi" style="--k:#c084fc;--kr:192,132,252"><div class="mv-kpi-ico"><i class="fas fa-id-card"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStM">—</div><div class="mv-kpi-lbl">Motoristas</div></div></div>
-        <div class="mv-kpi" style="--k:var(--ylw);--kr:212,137,26"><div class="mv-kpi-ico"><i class="fas fa-triangle-exclamation"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStA">—</div><div class="mv-kpi-lbl">Com Alteração</div></div></div>
-        </div>
-        <div class="mov-tw">
-          <table class="mv-t-in"><thead><tr>
-            <th class="w-dt">Data/Hora</th><th class="w-vt">Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th class="w-num">Odômetro</th><th class="w-chip">Óleo/Água</th><th>Alterações</th>
-          </tr></thead>
-          <tbody id="tbUltEntradas"><tr><td colspan="8" class="erow">Carregando...</td></tr></tbody></table>
-        </div>
-        <div class="mov-pag">
-          <span class="mov-pag-info" id="movEPagInfo"></span>
-          <button class="mov-pag-btn" id="movEPrev" onclick="movPagE(-1)" disabled title="Página anterior"><i class="fas fa-chevron-left"></i><span>Anterior</span></button>
-          <button class="mov-pag-btn" id="movENext" onclick="movPagE(1)" disabled title="Próxima página"><span>Próxima</span><i class="fas fa-chevron-right"></i></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ÚLTIMAS SAÍDAS -->
-    <div class="mv-panel mv-out">
-      <div class="mv-body">
-        <div class="mv-head">
-          <div class="mv-head-ico"><i class="fas fa-sign-out-alt"></i></div>
-          <div class="mv-head-txt">
-            <div class="mv-head-ttl">Últimas Saídas de Serviço</div>
-            <div class="mv-head-sub">Registros de saída de viaturas do serviço</div>
-          </div>
-          <div class="mv-live" title="Os registros são atualizados automaticamente"><i class="fas fa-rotate"></i> Auto · 30 s</div>
-        </div>
-        <div class="mv-kpis mv-kpis-5">
-        <div class="mv-kpi" style="--k:var(--ac);--kr:26,115,232"><div class="mv-kpi-ico"><i class="fas fa-list-check"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStT">—</div><div class="mv-kpi-lbl">Total</div></div></div>
-        <div class="mv-kpi" style="--k:#60a5fa;--kr:96,165,250"><div class="mv-kpi-ico"><i class="fas fa-car-side"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStV">—</div><div class="mv-kpi-lbl">Viaturas</div></div></div>
-        <div class="mv-kpi" style="--k:#c084fc;--kr:192,132,252"><div class="mv-kpi-ico"><i class="fas fa-id-card"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStM">—</div><div class="mv-kpi-lbl">Motoristas</div></div></div>
-        <div class="mv-kpi" style="--k:#fca5a5;--kr:252,165,165"><div class="mv-kpi-ico"><i class="fas fa-car-burst"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStSin">—</div><div class="mv-kpi-lbl">Sinistros</div></div></div>
-        <div class="mv-kpi" style="--k:#4facfe;--kr:79,172,254"><div class="mv-kpi-ico"><i class="fas fa-gas-pump"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStAbs">—</div><div class="mv-kpi-lbl">Abastecimentos</div></div></div>
-        </div>
-        <div class="mov-tw">
-          <table class="mv-t-out"><thead><tr>
-            <th class="w-dt">Data/Hora</th><th class="w-vt">Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th class="w-num">Odômetro</th><th class="w-sn">Abasteceu</th><th class="w-num">Saldo</th><th>Pendência</th><th class="w-sn">Sinistro</th>
-          </tr></thead>
-          <tbody id="tbUltSaidas"><tr><td colspan="10" class="erow">Carregando...</td></tr></tbody></table>
-        </div>
-        <div class="mov-pag">
-          <span class="mov-pag-info" id="movSPagInfo"></span>
-          <button class="mov-pag-btn" id="movSPrev" onclick="movPagS(-1)" disabled title="Página anterior"><i class="fas fa-chevron-left"></i><span>Anterior</span></button>
-          <button class="mov-pag-btn" id="movSNext" onclick="movPagS(1)" disabled title="Próxima página"><span>Próxima</span><i class="fas fa-chevron-right"></i></button>
-        </div>
-      </div>
-    </div>
 
     <!-- PESQUISA DE REGISTROS (Entradas / Saídas) -->
     <div class="mv-search" id="mvSearch">
@@ -958,6 +834,68 @@ tr:hover td{background:rgba(245,166,35,.025)}
       </div>
     </div>
 
+    <!-- ÚLTIMAS ENTRADAS -->
+    <div class="mv-panel mv-in">
+      <div class="mv-body">
+        <div class="mv-head">
+          <div class="mv-head-ico"><i class="fas fa-sign-in-alt"></i></div>
+          <div class="mv-head-txt">
+            <div class="mv-head-ttl">Últimas Entradas de Serviço</div>
+            <div class="mv-head-sub">Registros de entrada de viaturas em serviço</div>
+          </div>
+          <div class="mv-live" title="Os registros são atualizados automaticamente"><i class="fas fa-rotate"></i> Auto · 30 s</div>
+        </div>
+        <div class="mv-kpis mv-kpis-4">
+        <div class="mv-kpi" style="--k:var(--ac);--kr:26,115,232"><div class="mv-kpi-ico"><i class="fas fa-list-check"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStT">—</div><div class="mv-kpi-lbl">Total</div></div></div>
+        <div class="mv-kpi" style="--k:#60a5fa;--kr:96,165,250"><div class="mv-kpi-ico"><i class="fas fa-car-side"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStV">—</div><div class="mv-kpi-lbl">Viaturas</div></div></div>
+        <div class="mv-kpi" style="--k:#c084fc;--kr:192,132,252"><div class="mv-kpi-ico"><i class="fas fa-id-card"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStM">—</div><div class="mv-kpi-lbl">Motoristas</div></div></div>
+        <div class="mv-kpi" style="--k:var(--ylw);--kr:212,137,26"><div class="mv-kpi-ico"><i class="fas fa-triangle-exclamation"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movEStA">—</div><div class="mv-kpi-lbl">Com Alteração</div></div></div>
+        </div>
+        <div class="mov-tw">
+          <table class="mv-t-in"><thead><tr>
+            <th class="w-dt">Data/Hora</th><th class="w-vt">Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th class="w-num">Odômetro</th><th class="w-chip">Óleo/Água</th><th>Alterações</th>
+          </tr></thead>
+          <tbody id="tbUltEntradas"><tr><td colspan="8" class="erow">Carregando...</td></tr></tbody></table>
+        </div>
+        <div class="mov-pag">
+          <span class="mov-pag-info" id="movEPagInfo"></span>
+          <button class="mov-pag-btn" id="movEPrev" onclick="movPagE(-1)" disabled title="Página anterior"><i class="fas fa-chevron-left"></i><span>Anterior</span></button>
+          <button class="mov-pag-btn" id="movENext" onclick="movPagE(1)" disabled title="Próxima página"><span>Próxima</span><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÚLTIMAS SAÍDAS -->
+    <div class="mv-panel mv-out">
+      <div class="mv-body">
+        <div class="mv-head">
+          <div class="mv-head-ico"><i class="fas fa-sign-out-alt"></i></div>
+          <div class="mv-head-txt">
+            <div class="mv-head-ttl">Últimas Saídas de Serviço</div>
+            <div class="mv-head-sub">Registros de saída de viaturas do serviço</div>
+          </div>
+          <div class="mv-live" title="Os registros são atualizados automaticamente"><i class="fas fa-rotate"></i> Auto · 30 s</div>
+        </div>
+        <div class="mv-kpis mv-kpis-5">
+        <div class="mv-kpi" style="--k:var(--ac);--kr:26,115,232"><div class="mv-kpi-ico"><i class="fas fa-list-check"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStT">—</div><div class="mv-kpi-lbl">Total</div></div></div>
+        <div class="mv-kpi" style="--k:#60a5fa;--kr:96,165,250"><div class="mv-kpi-ico"><i class="fas fa-car-side"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStV">—</div><div class="mv-kpi-lbl">Viaturas</div></div></div>
+        <div class="mv-kpi" style="--k:#c084fc;--kr:192,132,252"><div class="mv-kpi-ico"><i class="fas fa-id-card"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStM">—</div><div class="mv-kpi-lbl">Motoristas</div></div></div>
+        <div class="mv-kpi" style="--k:#fca5a5;--kr:252,165,165"><div class="mv-kpi-ico"><i class="fas fa-car-burst"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStSin">—</div><div class="mv-kpi-lbl">Sinistros</div></div></div>
+        <div class="mv-kpi" style="--k:#4facfe;--kr:79,172,254"><div class="mv-kpi-ico"><i class="fas fa-gas-pump"></i></div><div class="mv-kpi-tx"><div class="mv-kpi-val" id="movSStAbs">—</div><div class="mv-kpi-lbl">Abastecimentos</div></div></div>
+        </div>
+        <div class="mov-tw">
+          <table class="mv-t-out"><thead><tr>
+            <th class="w-dt">Data/Hora</th><th class="w-vt">Viatura</th><th>Motorista</th><th>Comandante</th><th>Setor</th><th class="w-num">Odômetro</th><th class="w-sn">Abasteceu</th><th class="w-num">Saldo</th><th>Pendência</th><th class="w-sn">Sinistro</th>
+          </tr></thead>
+          <tbody id="tbUltSaidas"><tr><td colspan="10" class="erow">Carregando...</td></tr></tbody></table>
+        </div>
+        <div class="mov-pag">
+          <span class="mov-pag-info" id="movSPagInfo"></span>
+          <button class="mov-pag-btn" id="movSPrev" onclick="movPagS(-1)" disabled title="Página anterior"><i class="fas fa-chevron-left"></i><span>Anterior</span></button>
+          <button class="mov-pag-btn" id="movSNext" onclick="movPagS(1)" disabled title="Próxima página"><span>Próxima</span><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1447,7 +1385,6 @@ function renderUsrCard() {
   document.getElementById('usrMat').textContent='MAT: '+(_mat||'—');
   var tag=document.getElementById('usrTag'); tag.textContent=_perfil||'—';
   tag.className='sb-tag '+(_perfil==='ADMIN'?'tag-admin':'tag-op');
-  var _hn=document.getElementById('hdrUserNome'),_ht=document.getElementById('hdrUserTag'); if(_hn)_hn.textContent=_ng||'—'; if(_ht)_ht.textContent=_perfil||'';
 }
 
 function toggleUsrDD(){ document.getElementById('usrDD').classList.toggle('on'); }
@@ -1532,43 +1469,18 @@ async function atualizarTudo() {
   } catch(e) { unload(); toast('Erro: '+e.message,'err'); }
 }
 
-function _sc(l,v,i,c,id){
-  return '<div class="sc" style="--sc-c:'+c+'"><div class="sc-ico"><i class="fas '+i+'"></i></div><div><div class="sc-val"'+(id?' id="'+id+'"':'')+'>'+v+'</div><div class="sc-lbl">'+l+'</div></div></div>';
-}
 function renderStats(d) {
-  var frota=_sc('Total',d.total||0,'fa-car','#3989F5')+_sc('Em Serviço',d.emServico||0,'fa-car-on','#3989F5')+_sc('Disponíveis',d.disponiveis||0,'fa-circle-check','#35C984')+_sc('Em Oficina',d.emOficina||0,'fa-screwdriver-wrench','#F59E42');
-  var mov=_sc('Entradas',d.totalEntradas||0,'fa-right-to-bracket','#B47AF5')+_sc('Saídas',d.totalSaidas||0,'fa-right-from-bracket','#94A3B8')+_sc('Sem Retorno',0,'fa-triangle-exclamation','#F06470','kpiSemRet')+_sc('Sinistros',0,'fa-car-burst','#F06470','kpiSin');
-  document.getElementById('statsRow').innerHTML='<div class="sg"><div class="sg-t">Frota operacional</div><div class="sg-grid">'+frota+'</div></div><div class="sg"><div class="sg-t">Movimentação e alertas</div><div class="sg-grid">'+mov+'</div></div>';
-  try{ renderAlertasOp(); }catch(e){}
-}
-/* Alertas: apenas destaque visual de dados já carregados (_todasViaturas / _movSaidas) */
-function renderAlertasOp(){
-  var box=document.getElementById('alertasOp'); if(!box) return;
-  var sr=[],of=[];
-  (_todasViaturas||[]).forEach(function(v){var c=resolverCls(String(v.status||'').toUpperCase()); if(c==='semretorno')sr.push(v); else if(c==='oficina')of.push(v);});
-  var sin=(typeof _movSaidas!=='undefined'&&_movSaidas?_movSaidas:[]).filter(function(r){return String(r.sinistro||'').toUpperCase()==='SIM';}).length;
-  var e1=document.getElementById('kpiSemRet'); if(e1) e1.textContent=sr.length;
-  var e2=document.getElementById('kpiSin'); if(e2) e2.textContent=sin;
-  if(!sr.length&&!of.length&&!sin){ box.style.display='none'; box.innerHTML=''; return; }
-  var ok=function(x){return x&&x!=='--';};
-  var h='<div class="al-t"><i class="fas fa-bell"></i> Alertas operacionais</div><div class="al-list">';
-  sr.forEach(function(v){ h+='<span class="al-it al-red"><i class="fas fa-triangle-exclamation"></i><b>'+esc(v.prefixo)+'</b> sem retorno'+(ok(v.motorista)?' · '+esc(v.motorista):'')+(ok(v.tempo)?' · '+esc(v.tempo):'')+'</span>'; });
-  of.forEach(function(v){ h+='<span class="al-it al-org"><i class="fas fa-screwdriver-wrench"></i><b>'+esc(v.prefixo)+'</b> em oficina'+(ok(v.tempo)?' · '+esc(v.tempo):'')+'</span>'; });
-  if(sin) h+='<span class="al-it al-red"><i class="fas fa-car-burst"></i><b>'+sin+'</b> sinistro'+(sin>1?'s':'')+' nas últimas movimentações</span>';
-  box.innerHTML=h+'</div>'; box.style.display='';
-}
-function vistaViaturas(m){
-  var t=(m==='tabela');
-  document.getElementById('vGrid').style.display=t?'none':'';
-  document.getElementById('vTblWrap').style.display=t?'':'none';
-  document.getElementById('vwCards').classList.toggle('on',!t);
-  document.getElementById('vwTab').classList.toggle('on',t);
-}
-function movTab(t){
-  var s=(t==='S');
-  document.getElementById('mvSec').classList.toggle('mv-show-s',s);
-  document.getElementById('mvTabE').classList.toggle('on',!s);
-  document.getElementById('mvTabS').classList.toggle('on',s);
+  var cards=[
+    {l:'Total',v:d.total||0,i:'🚗',c:'var(--ac)'},
+    {l:'Em Serviço',v:d.emServico||0,i:'🚓',c:'#60a5fa'},
+    {l:'Em Oficina',v:d.emOficina||0,i:'🔧',c:'#fb923c'},
+    {l:'Disponíveis',v:d.disponiveis||0,i:'✅',c:'#15803d'},
+    {l:'Entradas',v:d.totalEntradas||0,i:'📥',c:'#c084fc'},
+    {l:'Saídas',v:d.totalSaidas||0,i:'📤',c:'#f87171'}
+  ];
+  document.getElementById('statsRow').innerHTML=cards.map(function(c){
+    return '<div class="sc" style="--sc-c:'+c.c+'"><div class="sc-ico">'+c.i+'</div><div class="sc-val">'+c.v+'</div><div class="sc-lbl">'+c.l+'</div></div>';
+  }).join('');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1591,7 +1503,7 @@ function resolverBp(c){return{servico:'b-serv',semretorno:'b-urgente',oficina:'b
 
 function renderViaturas(lista) {
   var grid=document.getElementById('vGrid');
-  if(!lista||!lista.length){grid.innerHTML='<div style="color:var(--txt);padding:40px;text-align:center;grid-column:1/-1">📭 Nenhuma viatura encontrada</div>';var _tb0=document.getElementById('vTbody'); if(_tb0)_tb0.innerHTML='<tr><td colspan="7" class="erow">📭 Nenhuma viatura encontrada</td></tr>'; return;}
+  if(!lista||!lista.length){grid.innerHTML='<div style="color:var(--txt);padding:40px;text-align:center;grid-column:1/-1">📭 Nenhuma viatura encontrada</div>';return;}
   // SEM RETORNO sempre primeiro
   lista=lista.slice().sort(function(a,b){
     var ca=resolverCls(String(a.status||'').toUpperCase());
@@ -1600,27 +1512,14 @@ function renderViaturas(lista) {
     if(cb==='semretorno'&&ca!=='semretorno')return 1;
     return 0;
   });
-  var _ok=function(x){return x!==''&&x!=='--'&&x!==null&&x!==undefined;};
-  var _row=function(ico,val){return '<div class="v-row"><i class="fas '+ico+'"></i><span>'+esc(val)+'</span></div>';};
   grid.innerHTML=lista.map(function(v){
     var s=String(v.status||'').trim().toUpperCase(), cls=resolverCls(s), lbl=resolverLbl(s), bp=resolverBp(cls);
-    var det='', odo=v.odometro||v.odometroInicial||'';
-    if(cls==='servico'||cls==='semretorno'){
-      var g=(_ok(v.motorista)?_row('fa-user',v.motorista):'')+(_ok(v.comandante)?_row('fa-user-shield',v.comandante):'');
-      det=(g?'<div class="v-grp"><div class="v-grp-t">Guarnição</div>'+g+'</div>':'')+(_ok(v.setor)?_row('fa-location-dot',v.setor):'');
-      var m=(_ok(odo)?'<div class="v-m"><span class="v-m-l">Odômetro inicial</span><span class="v-m-v">'+esc(String(odo))+' km</span></div>':'')+(_ok(v.tempo)?'<div class="v-m"><span class="v-m-l">Tempo de serviço</span><span class="v-m-v">'+esc(v.tempo)+'</span></div>':'');
-      if(m) det+='<div class="v-metrics">'+m+'</div>';
-    } else if(cls==='oficina'){
-      det=(_ok(v.setor)?_row('fa-building',v.setor):'')+(_ok(v.tempo)?_row('fa-clock',v.tempo):'');
-    }
-    return '<div class="v-card '+cls+(det?'':' v-compact')+'"><div class="v-top"><div><div class="v-prefixo">'+esc(v.prefixo)+'</div><div class="v-modelo">'+esc(v.modelo)+(_ok(v.placa)?' · '+esc(v.placa):'')+'</div></div><span class="bp '+bp+(cls==='semretorno'?' bp-sr':'')+'">'+lbl+'</span></div>'+det+'</div>';
-  }).join('');
-  var tb=document.getElementById('vTbody');
-  if(tb) tb.innerHTML=lista.map(function(v){
-    var s=String(v.status||'').trim().toUpperCase(), cls=resolverCls(s), odo=v.odometro||v.odometroInicial||'';
-    var em=(cls==='servico'||cls==='semretorno');
-    var gu=em?(_ok(v.motorista)?esc(v.motorista):'--')+(_ok(v.comandante)?'<span class="t-sub">Cmt: '+esc(v.comandante)+'</span>':''):'--';
-    return '<tr'+(cls==='semretorno'?' class="t-sr"':'')+'><td><span class="t-pf">'+esc(v.prefixo)+'</span></td><td>'+esc(v.modelo)+(_ok(v.placa)?'<span class="t-sub">'+esc(v.placa)+'</span>':'')+'</td><td>'+gu+'</td><td>'+(_ok(v.setor)?esc(v.setor):'--')+'</td><td>'+(em&&_ok(odo)?esc(String(odo))+' km':'--')+'</td><td>'+(_ok(v.tempo)?esc(v.tempo):'--')+'</td><td><span class="bp '+resolverBp(cls)+(cls==='semretorno'?' bp-sr':'')+'">'+resolverLbl(s)+'</span></td></tr>';
+    var det='';
+    var odo=v.odometro||v.odometroInicial||'';
+    if(cls==='servico'||cls==='semretorno'){det=(v.motorista&&v.motorista!=='--'?'<div class="v-row">👤 <span>'+esc(v.motorista)+'</span></div>':'')+(v.comandante&&v.comandante!=='--'?'<div class="v-row">👨‍✈️ <span>'+esc(v.comandante)+'</span></div>':'')+(v.setor&&v.setor!=='--'?'<div class="v-row">📍 <span>'+esc(v.setor)+'</span></div>':'')+(odo!==''&&odo!=='--'&&odo!==null&&odo!==undefined?'<div class="v-row" style="flex-direction:column;gap:1px"><span style="font-size:9px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;color:#f87171">⬥ Odômetro Inicial</span><span style="font-family:var(--mono)">🔢 '+esc(String(odo))+' km</span></div>':'')+(v.tempo&&v.tempo!=='--'?'<div class="v-row" style="flex-direction:column;gap:1px"><span style="font-size:9px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;color:#f87171">⬥ Tempo de serviço</span><span>⏱️ '+esc(v.tempo)+'</span></div>':'');}
+    else if(cls==='oficina'){det=(v.setor&&v.setor!=='--'?'<div class="v-row">🏢 <span>'+esc(v.setor)+'</span></div>':'')+(v.tempo&&v.tempo!=='--'?'<div class="v-row">⏱️ <span>'+esc(v.tempo)+'</span></div>':'');}
+    var cardHdr='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px"><div><div class="v-prefixo"'+(cls==='semretorno'?' style="color:#f87171"':'')+'>'+esc(v.prefixo)+'</div><div class="v-modelo">'+esc(v.modelo)+(v.placa&&v.placa!=='--'?' · '+esc(v.placa):'')+'</div></div><span class="bp '+bp+'" style="'+(cls==='semretorno'?'font-size:11px;padding:3px 8px;font-weight:800;letter-spacing:.5px;background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.5);animation:badge-blink 1.4s ease-in-out infinite':'')+'">'+lbl+'</span></div>';
+    return '<div class="v-card '+cls+'">'+cardHdr+det+'</div>';
   }).join('');
 }
 
@@ -2196,7 +2095,6 @@ function _movAtualizarStats() {
   });
   setEl('movSStT', _movSaidas.length); setEl('movSStV', Object.keys(sPref).length);
   setEl('movSStM', Object.keys(sMot).length); setEl('movSStSin', sSin); setEl('movSStAbs', sAbs);
-  try{ renderAlertasOp(); }catch(e){}
 }
 
 /**
