@@ -14,6 +14,11 @@
 .oleo-aviso.aviso{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.5);color:#fde68a}
 .oleo-aviso.bloqueio{background:rgba(231,76,60,.12);border:2px solid rgba(231,76,60,.6);color:#fca5a5}
 .oleo-aviso strong{color:inherit}
+.saldo-aviso{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5}
+.saldo-aviso.on{display:block}
+.saldo-aviso.atencao{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.5);color:#fde68a}
+.saldo-aviso.critico{background:rgba(231,76,60,.14);border:2px solid #e74c3c;color:#fca5a5}
+.saldo-aviso strong{color:inherit}
 </style>
 </head>
 <body class="tema-entrada">
@@ -60,6 +65,7 @@
         <div class="msg-invalido">Informe o odômetro</div>
       </div>
     </div>
+    <div class="saldo-aviso" id="saldoAviso" role="alert"></div>
   </div>
 
   <!-- 2. Setor -->
@@ -322,6 +328,31 @@
     return 'ok';
   }
 
+  /* ---------- Saldo do cartão: só informa, não bloqueia ---------- */
+  var SALDO_ATENCAO = 500;       // até R$ 500,00: amarelo
+  var SALDO_CRITICO = 200;       // até R$ 200,00: vermelho
+
+  /** Aceita número, "163,22", "1.250,50" ou "R$ 500". Sem valor -> null. */
+  function lerSaldo(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var t = String(v == null ? '' : v).replace(/[^\d.,-]/g, '');
+    if (t.indexOf(',') !== -1) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    var n = parseFloat(t);
+    return isNaN(n) ? null : n;
+  }
+
+  function mostrarSaldo(valor) {
+    var box = $('saldoAviso'), n = lerSaldo(valor);
+    box.className = 'saldo-aviso'; box.innerHTML = '';
+    if (n === null || n > SALDO_ATENCAO) return;
+    var critico = n <= SALDO_CRITICO;
+    box.innerHTML = GAR.ico('wallet') + ' <strong>' + (critico ? 'Saldo crítico' : 'Atenção: saldo baixo') + ' no cartão: ' +
+      GAR.esc(GAR.fmtMoeda(n)) + '</strong><br>Último saldo registrado para esta viatura. ' +
+      (critico ? 'Avise o GARAGEIRO antes de abastecer.' : 'Informe o GARAGEIRO.');
+    box.className = 'saldo-aviso on ' + (critico ? 'critico' : 'atencao');
+  }
+
   /* ---------- Viatura: status (saída em aberto) + odômetro numa só consulta ---------- */
   function esconderBloqueio() {
     bloqueada = false;
@@ -349,7 +380,7 @@
   async function aoSelecionarViatura(preservar) {
     var p = $('prefixo').value, meu = ++seqConsulta;
     esconderBloqueio();
-    oleoProx = 0; oleoRef = 0; oleoBloqueio = true; avaliarOleo();
+    oleoProx = 0; oleoRef = 0; oleoBloqueio = true; avaliarOleo(); mostrarSaldo(null);
     if (!preservar) { $('odometroInicial').value = ''; $('odoConfirma').checked = false; }
     odo.limpar();
     if (!p) return;
@@ -369,6 +400,7 @@
     var n = info && info.odometro != null ? Number(info.odometro) : NaN;
     oleoRef = n > 0 ? n : 0;
     avaliarOleo();
+    mostrarSaldo(info && info.saldo);
     if (!isNaN(n)) odo.definirRef(n); else odo.falhou();
     // o último valor NÃO é copiado sozinho (evita repetir um valor velho sem olhar o painel): "Usar este valor" faz isso num toque
     if (!preservar) { try { $('odometroInicial').focus({ preventScroll: true }); } catch (e2) {} }
