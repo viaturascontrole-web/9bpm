@@ -8,6 +8,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="stylesheet" href="common.css?v=2026.12.15.1">
+<style>
+.oleo-aviso{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5}
+.oleo-aviso.on{display:block}
+.oleo-aviso.aviso{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.5);color:#fde68a}
+.oleo-aviso.bloqueio{background:rgba(231,76,60,.12);border:2px solid rgba(231,76,60,.6);color:#fca5a5}
+.oleo-aviso strong{color:inherit}
+</style>
 </head>
 <body class="tema-entrada">
 <img src="banner-9bpm.jpg" class="banner-bpm" alt="9º BPM" width="1280" height="320">
@@ -49,6 +56,7 @@
           <span id="odoAvisoTxt"></span>
           <label><input type="checkbox" id="odoConfirma"> Confirmo que o odômetro informado está correto</label>
         </div>
+        <div class="oleo-aviso" id="oleoAviso" role="alert"></div>
         <div class="msg-invalido">Informe o odômetro</div>
       </div>
     </div>
@@ -244,6 +252,8 @@
   var enviando = false, finalizando = false;
   var alteracoesSel = [];
   var bloqueada = false, seqConsulta = 0;
+  var oleoProx = 0;              // KM da próxima troca de óleo (0 = sem dado: não avalia)
+  var OLEO_TOLERANCIA = 1000;    // espelha OLEO_TOLERANCIA_KM do Apps Script (oleo_entrada.gs)
   var W;
 
   var odo = GAR.odometro.criar({ input: 'odometroInicial', hint: 'odometroHint', aviso: 'odoAviso', avisoTxt: 'odoAvisoTxt', confirma: 'odoConfirma', orientacao: 'informe o odômetro inicial' });
@@ -287,6 +297,28 @@
     GAR.draft.salvar();
   }
 
+  /* ---------- Troca de óleo: alerta (vencida) e bloqueio (> tolerância) ---------- */
+  /** Retorna 'ok' | 'aviso' | 'bloquear' e mostra a caixa correspondente. */
+  function avaliarOleo() {
+    var box = $('oleoAviso'), v = odo.valor();
+    box.className = 'oleo-aviso'; box.innerHTML = '';
+    if (!(oleoProx > 0) || !(v > 0)) return 'ok';
+    var ex = v - oleoProx;
+    if (ex > OLEO_TOLERANCIA) {
+      box.innerHTML = GAR.ico('ban') + ' <strong>Troca de óleo vencida há ' + GAR.esc(GAR.fmtKm(ex)) + ' km</strong> (próxima troca: ' + GAR.esc(GAR.fmtKm(oleoProx)) +
+        ' km). Ultrapassou a tolerância de ' + GAR.esc(GAR.fmtKm(OLEO_TOLERANCIA)) + ' km. <strong>Não é possível registrar a entrada</strong> — entre em contato com o GARAGEIRO.';
+      box.className = 'oleo-aviso bloqueio on';
+      return 'bloquear';
+    }
+    if (ex >= 0) {
+      box.innerHTML = GAR.ico('alert') + ' <strong>Atenção: troca de óleo vencida</strong> (próxima troca: ' + GAR.esc(GAR.fmtKm(oleoProx)) +
+        ' km). Você pode registrar, mas avise o GARAGEIRO. Restam ' + GAR.esc(GAR.fmtKm(OLEO_TOLERANCIA - ex)) + ' km de tolerância.';
+      box.className = 'oleo-aviso aviso on';
+      return 'aviso';
+    }
+    return 'ok';
+  }
+
   /* ---------- Viatura: status (saída em aberto) + odômetro numa só consulta ---------- */
   function esconderBloqueio() {
     bloqueada = false;
@@ -314,6 +346,7 @@
   async function aoSelecionarViatura(preservar) {
     var p = $('prefixo').value, meu = ++seqConsulta;
     esconderBloqueio();
+    oleoProx = 0; avaliarOleo();
     if (!preservar) { $('odometroInicial').value = ''; $('odoConfirma').checked = false; }
     odo.limpar();
     if (!p) return;
@@ -328,6 +361,8 @@
       if (W && W.etapa > 1) W.ir(1); // a resposta chegou depois de o usuário avançar: volta ao aviso
       return;
     }
+    oleoProx = info && info.kmProximaTroca ? Number(info.kmProximaTroca) || 0 : 0;
+    avaliarOleo();
     var n = info && info.odometro != null ? Number(info.odometro) : NaN;
     if (!isNaN(n)) odo.definirRef(n); else odo.falhou();
     // o último valor NÃO é copiado sozinho (evita repetir um valor velho sem olhar o painel): "Usar este valor" faz isso num toque
@@ -345,6 +380,10 @@
       else if (pr === 'consultando') { GAR.mostrarErro('Aguarde um instante: verificando o status da viatura...'); ok = false; }
       else if (pr === 'bloqueado') { GAR.invalido('odometroInicial', false); GAR.mostrarErro(odo.mensagem()); ok = false; }
       else if (pr === 'confirmar') { odo.marcarPendente(); GAR.mostrarErro('Confirme o odômetro informado marcando a caixa abaixo do campo.'); ok = false; }
+      if (avaliarOleo() === 'bloquear') {
+        GAR.mostrarErro('Troca de óleo vencida além da tolerância de ' + GAR.fmtKm(OLEO_TOLERANCIA) + ' km. Entre em contato com o GARAGEIRO antes de registrar a entrada.');
+        ok = false;
+      }
     }
     if (n === 2) {
       if (!$('setor').value) { GAR.invalido('setor'); ok = false; }
@@ -498,6 +537,7 @@
 
     $('prefixo').addEventListener('change', function () { aoSelecionarViatura(false); });
     odo.ligar();
+    $('odometroInicial').addEventListener('input', avaliarOleo);
     $('setor').addEventListener('change', function () {
       var outro = this.value === 'OUTRO';
       $('setorLivreGroup').style.display = outro ? 'block' : 'none';
