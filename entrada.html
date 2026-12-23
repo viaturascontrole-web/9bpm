@@ -254,6 +254,7 @@
   var bloqueada = false, seqConsulta = 0;
   var oleoProx = 0;              // KM da próxima troca de óleo (0 = sem dado: não avalia)
   var OLEO_TOLERANCIA = 1000;    // espelha OLEO_TOLERANCIA_KM do Apps Script (oleo_entrada.gs)
+  var oleoRef = 0;               // último KM registrado: avalia o óleo antes de o policial digitar
   var oleoBloqueio = true;       // false quando o servidor informa OLEO_BLOQUEIO = OFF
   var W;
 
@@ -301,7 +302,7 @@
   /* ---------- Troca de óleo: alerta (vencida) e bloqueio (> tolerância) ---------- */
   /** Retorna 'ok' | 'aviso' | 'bloquear' e mostra a caixa correspondente. */
   function avaliarOleo() {
-    var box = $('oleoAviso'), v = odo.valor();
+    var box = $('oleoAviso'), v = odo.valor() || oleoRef;
     box.className = 'oleo-aviso'; box.innerHTML = '';
     if (!(oleoProx > 0) || !(v > 0)) return 'ok';
     var ex = v - oleoProx;
@@ -348,7 +349,7 @@
   async function aoSelecionarViatura(preservar) {
     var p = $('prefixo').value, meu = ++seqConsulta;
     esconderBloqueio();
-    oleoProx = 0; oleoBloqueio = true; avaliarOleo();
+    oleoProx = 0; oleoRef = 0; oleoBloqueio = true; avaliarOleo();
     if (!preservar) { $('odometroInicial').value = ''; $('odoConfirma').checked = false; }
     odo.limpar();
     if (!p) return;
@@ -365,8 +366,9 @@
     }
     oleoProx = info && info.kmProximaTroca ? Number(info.kmProximaTroca) || 0 : 0;
     oleoBloqueio = !(info && info.oleoBloqueio === false);
-    avaliarOleo();
     var n = info && info.odometro != null ? Number(info.odometro) : NaN;
+    oleoRef = n > 0 ? n : 0;
+    avaliarOleo();
     if (!isNaN(n)) odo.definirRef(n); else odo.falhou();
     // o último valor NÃO é copiado sozinho (evita repetir um valor velho sem olhar o painel): "Usar este valor" faz isso num toque
     if (!preservar) { try { $('odometroInicial').focus({ preventScroll: true }); } catch (e2) {} }
