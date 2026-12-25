@@ -1073,7 +1073,7 @@ tr:hover td{background:rgba(245,166,35,.025)}
     <div class="fgrp-m"><label class="flbl-m">Matrícula <span class="req">*</span></label><input type="text" class="c" id="uMat" style="width:100%;text-transform:uppercase"></div>
     <div class="fgrp-m"><label class="flbl-m">Nome de Guerra <span class="req">*</span></label><input type="text" class="c" id="uNome" style="width:100%;text-transform:uppercase"></div>
     <div class="fgrp-m"><label class="flbl-m">Perfil <span class="req">*</span></label><select class="c" id="uPerfil" style="width:100%"><option value="">Selecione</option><option value="OPERADOR">OPERADOR</option><option value="ADMIN">ADMIN</option></select></div>
-    <div class="fgrp-m"><label class="flbl-m">Senha <span class="req">*</span></label><input type="password" class="c" id="uSenha" style="width:100%" placeholder="Mín. 6 caracteres"></div>
+    <div class="fgrp-m"><label class="flbl-m">Senha <span class="req">*</span></label><input type="password" class="c" id="uSenha" style="width:100%" placeholder="Mín. 8 caracteres"></div>
   </div></div>
   <div class="mf"><button class="btn btn-s" onclick="fechar('ovNovoUsr')">Cancelar</button><button class="btn btn-g" onclick="salvarNovoUsr()"><i class="fas fa-user-plus"></i> Cadastrar</button></div></div>
 </div>
@@ -1082,7 +1082,7 @@ tr:hover td{background:rgba(245,166,35,.025)}
   <div class="modal" style="max-width:400px"><div class="mh"><div class="mt"><div class="mico">🔑</div> Alterar Senha</div><button class="mx" onclick="fechar('ovSenha')">✕</button></div>
   <div class="mb"><div class="fg" style="grid-template-columns:1fr">
     <div class="fgrp-m"><label class="flbl-m">Senha Atual <span class="req">*</span></label><input type="password" class="c" id="sAtual" style="width:100%"></div>
-    <div class="fgrp-m"><label class="flbl-m">Nova Senha <span class="req">*</span></label><input type="password" class="c" id="sNova" style="width:100%" placeholder="Mín. 6 caracteres"></div>
+    <div class="fgrp-m"><label class="flbl-m">Nova Senha <span class="req">*</span></label><input type="password" class="c" id="sNova" style="width:100%" placeholder="Mín. 8 caracteres"></div>
     <div class="fgrp-m"><label class="flbl-m">Confirmar <span class="req">*</span></label><input type="password" class="c" id="sConf" style="width:100%"></div>
   </div></div>
   <div class="mf"><button class="btn btn-s" onclick="fechar('ovSenha')">Cancelar</button><button class="btn btn-g" onclick="salvarSenha()"><i class="fas fa-save"></i> Salvar</button></div></div>
@@ -1977,7 +1977,7 @@ async function alterarStatus(mat,st){
 }
 
 async function redefSenha(mat){
-  var nova=prompt('Nova senha para '+mat+' (mín. 6 caracteres):'); if(!nova)return; if(nova.length<6){toast('Mínimo 6 caracteres.','err');return;}
+  var nova=prompt('Nova senha para '+mat+' (mín. 8 caracteres):'); if(!nova)return; if(nova.length<8){toast('Mínimo 8 caracteres.','err');return;}
   loading('Redefinindo...');
   try { var r=await api({tipo:'usuariosRedefinirSenha',token:_token,matricula:mat,novaSenha:nova}); unload(); if(r.sucesso)toast(r.mensagem,'ok');else toast(r.mensagem,'err'); }
   catch(e){unload();toast('Erro: '+e.message,'err');}
@@ -1990,7 +1990,7 @@ function abrirSenha(){document.getElementById('usrDD').classList.remove('on');['
 
 async function salvarSenha(){
   var at=document.getElementById('sAtual').value, nv=document.getElementById('sNova').value, cf=document.getElementById('sConf').value;
-  if(!at||!nv||!cf){toast('Preencha todos os campos.','err');return;} if(nv!==cf){toast('Senhas não coincidem.','err');return;} if(nv.length<6){toast('Mínimo 6 caracteres.','err');return;}
+  if(!at||!nv||!cf){toast('Preencha todos os campos.','err');return;} if(nv!==cf){toast('Senhas não coincidem.','err');return;} if(nv.length<8){toast('Mínimo 8 caracteres.','err');return;}
   loading('Alterando...');
   try { var r=await api({tipo:'usuariosAlterarSenha',token:_token,senhaAtual:at,novaSenha:nv}); unload(); if(r.sucesso){toast(r.mensagem,'ok');fechar('ovSenha');}else toast(r.mensagem,'err'); }
   catch(e){unload();toast('Erro: '+e.message,'err');}
