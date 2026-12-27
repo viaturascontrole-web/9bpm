@@ -436,7 +436,7 @@ window.addEventListener('load', function () {
 
   if (tk && mat) {
     if (Date.now() < expira) {
-      window.location.href = 'garageiro.html';
+      window.location.href = _paraComando() ? 'comando.html' : 'garageiro.html';
       return;
     }
     _limparSessao();
@@ -494,13 +494,18 @@ function _setLoading(on, txt) {
   document.getElementById('btnTogglePw').disabled = on;
 }
 
+/** Veio do painel do comando? (destino fixo: nunca usa endereço vindo do link) */
+function _paraComando() {
+  return /[?&]next=comando(&|$)/.test(window.location.search);
+}
+
 function irParaDashboard() {
   if (!_acessoLiberado || !_urlDashboard) {
     _showMsg('✗ Sessão inválida. Faça login novamente.', 'err');
     return;
   }
   _acessoLiberado = false;
-  var destino = _urlDashboard;
+  var destino = _paraComando() ? 'comando.html' : _urlDashboard;
   _urlDashboard = '';
   window.location.href = destino;
 }

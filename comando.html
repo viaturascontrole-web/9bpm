@@ -410,10 +410,28 @@
     if(pagina==='painel')carregarPainel();
   }
 
+  // ── Acesso com login ──
+  var _API_COMANDO='https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec';
+  function _irLogin(){
+    ['gar_token','gar_matricula','gar_nomeGuerra','gar_perfil','gar_expira'].forEach(function(k){sessionStorage.removeItem(k);});
+    location.replace('garageiro-login.html?next=comando');
+  }
+  function _comandoApi(secao){
+    var tk=sessionStorage.getItem('gar_token');
+    if(!tk){_irLogin();return new Promise(function(){});}
+    return fetch(_API_COMANDO,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tipo:'comandoDados',secao:secao,token:tk})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d&&d.sucesso===false&&/Sess[aã]o/i.test(d.mensagem||'')){_irLogin();return new Promise(function(){});}
+        if(d&&d.sucesso===false&&secao!=='indicadores')throw new Error(d.mensagem||'Erro ao carregar');
+        return d;
+      });
+  }
+  if(!sessionStorage.getItem('gar_token'))_irLogin();
+
   function carregarDados(){
     _segundosRestantes=30;document.getElementById('countdown').textContent='...';
-    fetch('https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec?page=dashboard')
-    .then(function(r){return r.json();})
+    _comandoApi('dashboard')
     .then(exibirDados)
     .catch(function(e){exibirErro({message:e.message});});
   }
@@ -475,8 +493,7 @@
 
   function carregarEntradas(){
     document.getElementById('twEntrada').innerHTML='<div style="text-align:center;padding:40px;color:var(--txt)"><div class="spin"></div></div>';
-    fetch('https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec?page=registros_entrada')
-    .then(function(r){return r.json();})
+    _comandoApi('registros_entrada')
     .then(function(r){exibirRegistrosEntrada(r,'twEntrada');})
     .catch(function(e){document.getElementById('twEntrada').innerHTML='<div class="empty-state"><span class="icon">⚠️</span><p>Erro: '+esc(e.message||'')+'</p></div>';});
   }
@@ -491,8 +508,7 @@
 
   function carregarSaidas(){
     document.getElementById('twSaida').innerHTML='<div style="text-align:center;padding:40px;color:var(--txt)"><div class="spin"></div></div>';
-    fetch('https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec?page=registros_saida')
-    .then(function(r){return r.json();})
+    _comandoApi('registros_saida')
     .then(function(r){exibirRegistrosSaida(r,'twSaida');})
     .catch(function(e){document.getElementById('twSaida').innerHTML='<div class="empty-state"><span class="icon">⚠️</span><p>Erro: '+esc(e.message||'')+'</p></div>';});
   }
@@ -545,15 +561,13 @@
   function carregarPainel(){
     document.getElementById('sistemasGrid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--txt)"><div class="spin"></div><p style="margin-top:12px;font-size:13px">Carregando dados administrativos...</p></div>';
     _setConexaoBadge('loading','Conectando...');
-    fetch('https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec?page=indicadores')
-    .then(function(r){return r.json();})
+    _comandoApi('indicadores')
     .then(_onPainelCarregado)
     .catch(function(e){_onPainelErro({message:e.message});});
   }
 
   function carregarPainelSilencioso(){
-    fetch('https://script.google.com/macros/s/AKfycbyQl3ns6drVY1H2DepxCfN23Zee3xmcVlsP4a47IMPlfhxIPGHveaI3-EGYZ7gyVwbooA/exec?page=indicadores')
-    .then(function(r){return r.json();})
+    _comandoApi('indicadores')
     .then(function(resultado){if(resultado&&resultado.sucesso)_onPainelCarregado(resultado);})
     .catch(function(){});
   }
@@ -618,7 +632,7 @@
   function esc(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function _nivelBadge(nivel,icone){if(!nivel||nivel==='--'||nivel==='-')return(icone||'')+' --';var n=nivel.toUpperCase();if(n.includes('MIN'))return'<span class="nivel-badge nivel-minimo">'+(icone||'')+' 🔴 '+esc(nivel)+'</span>';if(n.includes('MED')||n.includes('MÉD'))return'<span class="nivel-badge nivel-medio">'+(icone||'')+' 🟡 '+esc(nivel)+'</span>';if(n.includes('MAX')||n.includes('MÁX'))return'<span class="nivel-badge nivel-maximo">'+(icone||'')+' 🟢 '+esc(nivel)+'</span>';return(icone||'')+' '+esc(nivel);}
   function _badgeSN(v){var u=String(v||'').toUpperCase().trim();if(u==='SIM')return'<span class="badge-sim">⚠️ SIM</span>';if(u==='NÃO'||u==='NAO')return'<span class="badge-nao">✓ NÃO</span>';return esc(v)||'--';}
-  function _imgLink(link){if(link&&link.trim()&&link!=='--')return'<a class="img-link" href="'+link+'" target="_blank">🖼️ Ver fotos</a>';return'--';}
+  function _imgLink(link){link=String(link||'').trim();return /^https?:\/\//i.test(link)?'<a class="img-link" href="'+esc(link)+'" target="_blank" rel="noopener">🖼️ Ver fotos</a>':'--';}
 
   function _limpaEntradaBadge(r){
     var v=String(r.viaturaLimpaEntrada||r.limpaEntrada||'').trim().toUpperCase();
