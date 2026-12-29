@@ -2063,7 +2063,7 @@ function _mvNivel(n, ico, rotulo) {
 function _mvSN(v, modo, ico) {
   var u = String(v||'').toUpperCase().trim();
   if (u === 'SIM') return modo === 'info' ? _mvChip('mv-info', ico||'fa-check', 'Sim') : _mvChip('mv-bad', 'fa-triangle-exclamation', 'Sim');
-  if (u === 'NÃO' || u === 'NAO') return '<span class="mv-mute" title="Não">—</span>';
+  if (u === 'NÃO' || u === 'NAO') return _mvChip(modo === 'info' ? 'mv-n' : 'mv-ok', modo === 'info' ? '' : 'fa-check', 'Não');
   return '<span class="mv-mute">'+(esc(v)||'--')+'</span>';
 }
 function _mvPagInfo(total, pag, totalPag) {
