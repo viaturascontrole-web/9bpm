@@ -7,7 +7,7 @@
 <title>9º BPM — Saída de Serviço</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="stylesheet" href="common.css?v=2026.12.22.1">
+<link rel="stylesheet" href="common.css?v=2026.12.29.1">
 <style>
 /* Tema cinza da Saída de Serviço (substitui o roxo de common.css; a Entrada não é afetada) */
 body.tema-saida{--bg:#121316;--bg2:#1b1d22;--bg3:#26292f;--bd:#3d424b;--ac:#b4bcc8;--ac2:#8b94a3;--txt:#e2e8f0;--txt2:#9aa3b0;
@@ -74,12 +74,12 @@ body.tema-saida{--bg:#121316;--bg2:#1b1d22;--bg3:#26292f;--bd:#3d424b;--ac:#b4bc
       <div class="fg">
         <label for="comandante">Comandante <span class="req">*</span></label>
         <input type="text" id="comandante" class="upper" placeholder="GRADUAÇÃO E NOME DE GUERRA" maxlength="80" autocomplete="off">
-        <div class="msg-invalido">Informe o comandante</div>
+        <div class="msg-invalido">Informe o comandante, somente letras (ex: 3º SGT SILVA)</div>
       </div>
       <div class="fg">
         <label for="motorista">Motorista <span class="req">*</span></label>
         <input type="text" id="motorista" class="upper" placeholder="GRADUAÇÃO E NOME DE GUERRA" maxlength="80" autocomplete="off">
-        <div class="msg-invalido">Informe o motorista</div>
+        <div class="msg-invalido">Informe o motorista, somente letras (ex: CB SOUZA)</div>
       </div>
       <div class="fg">
         <label for="matricula">Matrícula do Motorista <span class="req">*</span></label>
@@ -219,7 +219,7 @@ body.tema-saida{--bg:#121316;--bg2:#1b1d22;--bg3:#26292f;--bd:#3d424b;--ac:#b4bc
 </div>
 <div class="loading-ov" id="loadingOv"><div class="loading-spin"></div><div class="loading-txt" id="loadingTxt">Carregando...</div></div>
 
-<script src="common.js?v=2026.12.22.1"></script>
+<script src="common.js?v=2026.12.29.1"></script>
 <script>if(!window.GAR){document.body.innerHTML='<div style="padding:30px;color:#fff;font-family:sans-serif;line-height:1.6"><h2>Arquivos incompletos</h2><p>O arquivo common.js não foi encontrado. Publique common.js, common.css e banner-9bpm.jpg na mesma pasta de entrada.html e saida.html.</p></div>';throw new Error('common.js ausente');}</script>
 <script>
 (function () {
@@ -304,10 +304,10 @@ body.tema-saida{--bg:#121316;--bg2:#1b1d22;--bg3:#26292f;--bd:#3d424b;--ac:#b4bc
       else if ($('setor').value === 'OUTRO' && !GAR.req('setorLivre')) ok = false;
     }
     if (n === 3) {
-      if (!GAR.req('comandante')) ok = false;
-      if (!GAR.req('motorista')) ok = false;
+      if (!GAR.nomeValido($('comandante').value)) { GAR.invalido('comandante'); ok = false; }
+      if (!GAR.nomeValido($('motorista').value)) { GAR.invalido('motorista'); ok = false; }
       var mat = $('matricula').value.trim();
-      if (!mat || parseInt(mat, 10) < 1000) { GAR.invalido('matricula'); ok = false; }
+      if (!/^\d+$/.test(mat) || parseInt(mat, 10) < 1000) { GAR.invalido('matricula'); ok = false; }
     }
     if (n === 4) {
       if (!GAR.reqOpc('abast')) ok = false;
@@ -454,6 +454,9 @@ body.tema-saida{--bg:#121316;--bg2:#1b1d22;--bg3:#26292f;--bd:#3d424b;--ac:#b4bc
       if (!outro) $('setorLivre').value = '';
     });
     $('matricula').addEventListener('input', function () { GAR.somenteDigitos(this); });
+    ['comandante', 'motorista'].forEach(function (id) {
+      $(id).addEventListener('input', function () { GAR.filtrarNome(this); });
+    });
     $('saldoCartao').addEventListener('input', function () { GAR.formatarSaldoInput(this); });
     GAR.onOpcao.abast = function (v) { if (v === 'SIM') mostrarDicaSaldo(); };
 

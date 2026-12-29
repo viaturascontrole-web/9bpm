@@ -338,6 +338,33 @@
   /* ---------- Máscaras / formatos ---------- */
   GAR.somenteDigitos = function (el) { el.value = el.value.replace(/\D/g, ''); };
 
+  /* Nomes (comandante/motorista): somente letras e espaços. A única exceção é o número da
+     graduação no INÍCIO do campo (1º, 2º ou 3º, ex.: "3º SGT SILVA"). */
+  GAR.limparNome = function (txt) {
+    var v = String(txt || '');
+    if (v.normalize) v = v.normalize('NFC');
+    var grad = (v.match(/^\s*([123][º°]?)/) || ['', ''])[1];
+    var resto = grad ? v.slice(v.indexOf(grad) + grad.length) : v;
+    resto = resto.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s]/g, '').replace(/\s+/g, ' ');
+    return grad + (grad ? resto : resto.replace(/^ /, ''));
+  };
+  /** Válido: sem caracteres proibidos e com um nome de pelo menos 2 letras (não só a graduação). */
+  GAR.nomeValido = function (txt) {
+    var v = String(txt || '').trim();
+    if (v.normalize) v = v.normalize('NFC');
+    var resto = v.replace(/^[123][º°]?\s*/, '');
+    return /^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/.test(resto) && /[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(resto);
+  };
+  /** Apaga o caractere proibido na hora da digitação/colagem, sem tirar o cursor do lugar. */
+  GAR.filtrarNome = function (el) {
+    var limpo = GAR.limparNome(el.value);
+    if (limpo === el.value) return;
+    var pos = el.selectionStart;
+    var novaPos = pos == null ? limpo.length : GAR.limparNome(el.value.slice(0, pos)).length;
+    el.value = limpo;
+    try { el.setSelectionRange(novaPos, novaPos); } catch (e) {}
+  };
+
   GAR.mascaraTelefone = function (input) {
     var v = input.value.replace(/\D/g, '').slice(0, 11);
     if (v.length <= 10) v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
